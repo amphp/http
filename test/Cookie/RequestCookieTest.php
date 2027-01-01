@@ -38,6 +38,15 @@ class RequestCookieTest extends TestCase
         self::assertEquals([new RequestCookie('a', '1')], $cookies);
     }
 
+    public function testParsingPreservesEmptyValuesAndAdditionalEqualsSigns(): void
+    {
+        $this->assertEquals(
+            [new RequestCookie('token', 'a=b=='), new RequestCookie('empty', ''), new RequestCookie('id', '0')],
+            RequestCookie::fromHeader("token=\"a=b==\"; \t; empty=; id=0"),
+        );
+        $this->assertSame([], RequestCookie::fromHeader("token=a=b; =invalid"));
+    }
+
     public function testInvalidCookieName()
     {
         $this->expectException(InvalidCookieException::class);

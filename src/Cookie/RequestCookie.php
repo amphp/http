@@ -30,21 +30,21 @@ final class RequestCookie implements \Stringable
         $result = [];
 
         try {
-            foreach ($cookies as $cookie) {
-                // Ignore zero-length cookie.
-                if (\trim($cookie) === '') {
-                    continue;
-                }
+            for ($i = 0, $count = \count($cookies); $i < $count; ++$i) {
+                $cookie = $cookies[$i];
+                unset($cookies[$i]);
 
-                $parts = \explode('=', $cookie, 2);
+                $position = \strpos($cookie, '=');
+                if ($position === false) {
+                    if (\trim($cookie) === '') {
+                        continue;
+                    }
 
-                if (\count($parts) !== 2) {
                     return [];
                 }
 
-                [$name, $value] = $parts;
-
-                $name = \trim($name);
+                $name = \trim(\substr($cookie, 0, $position));
+                $value = \substr($cookie, $position + 1);
                 if ($name === '') {
                     return [];
                 }
