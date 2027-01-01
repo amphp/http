@@ -24,6 +24,14 @@ function splitHeader(HttpMessage $message, string $headerName): ?array
         return [];
     }
 
+    if (!\str_contains($header, '"') && !\str_contains($header, '\\')) {
+        if (!\str_contains($header, ',')) {
+            return [\trim($header)];
+        }
+
+        return \array_map('trim', \explode(',', $header));
+    }
+
     $positions = [];
     $withinQuotes = false;
     $headerLength = \strlen($header);
