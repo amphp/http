@@ -239,9 +239,12 @@ abstract class HttpMessage
      */
     private static function castHeaderArrayValues(array $values): array
     {
-        static $mapper;
+        $result = [];
+        foreach ($values as $value) {
+            $result[] = \is_string($value) ? $value : self::castHeaderValue($value);
+        }
 
-        return \array_map($mapper ??= self::castHeaderValue(...), \array_values($values));
+        return $result;
     }
 
     private function isNameValid(string $name): bool
