@@ -15,6 +15,14 @@ class Rfc7230Test extends TestCase
         $this->assertSame($result, $expectedResult);
     }
 
+    public function testHeaderPairsPreserveOrderAndEmptyValues(): void
+    {
+        $this->assertSame(
+            [['X-Test', 'first'], ['Other', ''], ['X-Test', 'second'], ['x-test', 'third']],
+            Rfc7230::parseHeaderPairs("X-Test: first\r\nOther:\t\r\nX-Test: second\r\nx-test: third\r\n"),
+        );
+    }
+
     /** @dataProvider provideValidHeaders */
     public function testValidHeaderParsing(string $rawHeaders, array $expectedResult): void
     {

@@ -72,15 +72,14 @@ final class Rfc7230
     {
         $matches = self::matchHeaders($rawHeaders);
 
-        $headers = [];
-
-        foreach ($matches as $match) {
-            // We avoid a call to \trim() here due to the regex.
-            // Accessing matches directly is slightly faster vs. using foreach (... as [...]).
-            $headers[] = [$match[1], $match[2]];
+        for ($i = 0, $count = \count($matches); $i < $count; ++$i) {
+            /** @var array{non-empty-string, non-empty-string, string} $match */
+            $match = $matches[$i];
+            $matches[$i] = [$match[1], $match[2]];
         }
 
-        return $headers;
+        /** @var HeaderPairsType $matches */
+        return $matches;
     }
 
     /**
