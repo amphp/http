@@ -141,6 +141,20 @@ class HttpRequestTest extends TestCase
         self::assertSame('key2=2.3', $request->getUri()->getQuery());
     }
 
+    public function testSetQueryParametersPreservesPairOrderAndEmptyValues(): void
+    {
+        $request = $this->createTestRequest('');
+        $request->setQueryParameters(['tag' => ['one', 'two'], 'skip' => [], 'flag' => null, 'empty' => '']);
+
+        self::assertSame([
+            ['tag', 'one'],
+            ['tag', 'two'],
+            ['flag', null],
+            ['empty', ''],
+        ], $request->getQueryParameterPairs());
+        self::assertSame('tag=one&tag=two&flag&empty=', $request->getUri()->getQuery());
+    }
+
     public function testQueryWithArrayKeys(): void
     {
         $request = $this->createTestRequest('key[0]=0&key[1]=1&key[2]=2&key[3]=3');

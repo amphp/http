@@ -198,7 +198,9 @@ abstract class HttpRequest extends HttpMessage
     {
         $pairs = [];
         foreach ($query as $key => $values) {
-            \array_push($pairs, ...\array_map(static fn ($value) => [$key, $value], $values));
+            foreach ($values as $value) {
+                $pairs[] = [$key, $value];
+            }
         }
 
         $this->uri = $this->uri->withQuery(QueryString::build($pairs, '&', \PHP_QUERY_RFC3986) ?? '');
