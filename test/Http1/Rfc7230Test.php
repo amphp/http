@@ -44,6 +44,17 @@ class Rfc7230Test extends TestCase
         $this->assertSame($result, $expectedResult);
     }
 
+    public function testFormatHeadersPreservesValueOrderAndSkipsEmptyLists(): void
+    {
+        $headers = [
+            "X-Tag" => ["first", "second"],
+            "X-Skip" => [],
+            "123" => ["last"],
+        ];
+
+        self::assertSame("X-Tag: first\r\nX-Tag: second\r\n123: last\r\n", Rfc7230::formatHeaders($headers));
+    }
+
     public function provideValidHeaders(): array
     {
         return [
