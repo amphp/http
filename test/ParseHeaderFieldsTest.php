@@ -100,6 +100,11 @@ class ParseHeaderFieldsTest extends HeaderParsingTest
         ];
 
         yield [
+            'GZip, , 0,, br, GZIP,',
+            ['gzip', '0', 'br', 'gzip'],
+        ];
+
+        yield [
             'Upgrade',
             ['upgrade'],
         ];
