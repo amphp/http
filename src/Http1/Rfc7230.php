@@ -140,11 +140,12 @@ final class Rfc7230
         foreach ($headers as $name => $values) {
             foreach ($values as $value) {
                 // PHP casts integer-like keys to integers
-                $headerList[] = [(string) $name, (string) $value];
+                $headerList[] = (string) $name;
+                $headerList[] = (string) $value;
             }
         }
 
-        return self::formatHeaderPairs($headerList);
+        return self::format(\intdiv(\count($headerList), 2), $headerList);
     }
 
     /**
@@ -162,10 +163,15 @@ final class Rfc7230
      */
     public static function formatHeaderPairs(array $headers): string
     {
-        $lines = \count($headers);
+        return self::format(\count($headers), \array_merge(...$headers));
+    }
+
+    /** @param list<string> $values */
+    private static function format(int $lines, array $values): string
+    {
         $bytes = \sprintf(
             self::HEADER_SPRINTF[$lines] ?? \str_repeat(self::HEADER_SPRINTF[1], $lines),
-            ...\array_merge(...$headers),
+            ...$values,
         );
         $count = \preg_match_all(self::HEADER_REGEX, $bytes);
 
