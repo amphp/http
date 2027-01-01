@@ -100,6 +100,15 @@ class HttpRequestTest extends TestCase
         self::assertNull($request->getQueryParameter('key4'));
     }
 
+    public function testReadingQueryParametersPreservesMissingValues(): void
+    {
+        $request = $this->createTestRequest('key&key=&key=value');
+        self::assertSame(['key' => ['', '', 'value']], $request->getQueryParameters());
+
+        $request->addQueryParameter('other', 'new');
+        self::assertSame('key&key=&key=value&other=new', $request->getUri()->getQuery());
+    }
+
     public function testQueryWithEncodedChars(): void
     {
         $request = $this->createTestRequest('key%5B1%5D=1+1&key%5B2%5D=2%261&key%5B3%5D=3%5B1%5D');

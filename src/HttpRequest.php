@@ -90,14 +90,20 @@ abstract class HttpRequest extends HttpMessage
      */
     public function getQueryParameters(): array
     {
-        static $mapper;
-
-        $mapper ??= static function (array $values): array {
+        $result = $this->getInternalQueryParameters();
+        foreach ($result as $key => $values) {
+            /** @psalm-suppress RedundantConditionGivenDocblockType */
             \assert(\array_is_list($values));
-            return \array_map('strval', $values);
-        };
 
-        return \array_map($mapper, $this->getInternalQueryParameters());
+            foreach ($values as $i => $value) {
+                if (!\is_string($value)) {
+                    $result[$key][$i] = (string) $value;
+                }
+            }
+        }
+
+        /** @var array<string, list<string>> $result */
+        return $result;
     }
 
     /**
