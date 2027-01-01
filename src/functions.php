@@ -144,10 +144,15 @@ function parseHeaderTokens(HttpMessage $message, string $headerName): ?array
         return null;
     }
 
-    $elements = \explode(",", $combinedHeader);
-    $normalizedElements = \array_map(fn ($element) => \strtolower(\trim($element)), $elements);
+    $tokens = [];
+    foreach (\explode(',', $combinedHeader) as $element) {
+        $element = \trim($element);
+        if ($element !== '') {
+            $tokens[] = \strtolower($element);
+        }
+    }
 
-    return \array_values(\array_filter($normalizedElements, fn ($element) => $element !== ''));
+    return $tokens;
 }
 
 /**
