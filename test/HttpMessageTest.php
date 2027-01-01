@@ -80,6 +80,14 @@ class HttpMessageTest extends TestCase
         $this->assertSame([], $message->getHeaderArray('bar'));
     }
 
+    public function testHeaderValuesAreReindexedAndConvertedToStrings(): void
+    {
+        $message = new TestHttpMessage(['X-Test' => [3 => 'first', 7 => 42]]);
+        $message->addHeader('X-Test', [5 => 1.5, 2 => 'last']);
+
+        $this->assertSame(['first', '42', '1.5', 'last'], $message->getHeaderArray('X-Test'));
+    }
+
     public function testAddHeader(): void
     {
         $message = new TestHttpMessage([
